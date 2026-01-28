@@ -1,16 +1,25 @@
-name: Flujo_trabajo
+name: Flujo_trabajo # nombre del flujo de trabajo
+
+# El flujo se ejecutará cada vez que haya un push a la rama main
 on:
   push:
     branches:
       - main
+
 jobs:
+  # Identificador del trabajo (job)
   token-test-job:
+    # Se ejecutará en un runner con Ubuntu última versión
     runs-on: ubuntu-latest
+    
     steps:
+      # Paso 1: Checkout del código
       - name: Checkout code
         uses: actions/checkout@v3
-      - name: Use GITHUB_TOKEN
+
+      # Paso 2: Uso del Personal Access Token (PAT)
+      - name: Use Personal Access Token
         run: |
-          curl -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+          curl -H "Authorization: Bearer ${{ secrets.PATH_SECRET }}" \
                -H "Accept: application/vnd.github.v3+json" \
                https://api.github.com/user/repos
